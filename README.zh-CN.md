@@ -468,12 +468,13 @@ docker compose up --build        # 默认 APP_MODE=full
 ```bash
 git clone https://github.com/ElijahZhao/cinerec.git
 cd cinerec
-make setup && make serve         # 仅运行时依赖，不含 torch
+make setup && APP_MODE=lite make serve   # 仅运行时依赖，不含 torch
 # 访问 http://localhost:8000
 ```
 
 `APP_MODE=lite make serve` 完全跳过 torch，直接服务预计算的 `recs_cache.json`
-—— 这就是常驻免费实例所用的模式。
+—— 这就是 Render 免费实例所用的模式。可选的 keepalive 工作流会定时 ping，
+但 GitHub 的定时任务可能被延迟，因此闲置后仍可能出现冷启动。
 
 <details>
 <summary><b>从零复现（可选）</b></summary>
@@ -591,7 +592,7 @@ cinerec/
 <summary><b>为什么有 lite 和 full 两种模式？</b></summary>
 
 `full` 需要 torch 并实时推理；`lite` 用预计算的 `recs_cache.json` 换取极小内存占用，
-以便在 512 MB 免费实例上常驻。两者是同一代码库，由 `APP_MODE` 切换。详见
+以便在 512 MB 免费实例上运行（闲置后可能休眠，首次请求需要唤醒）。两者是同一代码库，由 `APP_MODE` 切换。详见
 [ADR 0001](docs/adr/0001-dual-mode-deployment.md)。
 </details>
 

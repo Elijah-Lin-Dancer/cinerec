@@ -509,12 +509,14 @@ docker compose up --build        # APP_MODE=full by default
 ```bash
 git clone https://github.com/ElijahZhao/cinerec.git
 cd cinerec
-make setup && make serve         # runtime deps only, no torch
+make setup && APP_MODE=lite make serve   # runtime deps only, no torch
 # Visit http://localhost:8000
 ```
 
 `APP_MODE=lite make serve` skips torch entirely and serves the precomputed
-`recs_cache.json` — that is the mode used on the always-on free tier.
+`recs_cache.json` — that is the mode used on the Render free tier. The optional
+keepalive workflow pings it on a schedule, but GitHub may delay those runs, so a
+cold start is still possible after idle periods.
 
 <details>
 <summary><b>Reproduce from scratch (optional)</b></summary>

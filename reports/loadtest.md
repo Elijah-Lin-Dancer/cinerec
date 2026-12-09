@@ -1,14 +1,14 @@
 # CineRec — Load test report
 
-Measured load test of the recommendation API, run from the development sandbox
+Measured load test of the recommendation API, run from a local development environment
 against a **`lite`-mode** server (precomputed `recs_cache.json`, no `torch`).
-This is the configuration that runs on the always-on free tier, so it is the one
+This is the configuration used on the Render free tier, so it is the one
 worth measuring.
 
 - **Date**: 2026-10-04
 - **Tool**: [Locust](https://locust.io) 2.46.0
 - **Profile**: [`scripts/locustfile.py`](../scripts/locustfile.py) — each simulated user signs in as a guest, browses the library, and requests recommendations across the algorithm ladder.
-- **Host**: `3 vCPU / 5.8 GB RAM`, no GPU, containerised sandbox
+- **Host**: `3 vCPU / 5.8 GB RAM`, no GPU, containerised environment
 - **Server**: `APP_MODE=lite uvicorn api.main:app` (single worker, SQLite backend)
 
 ## Reproduce
